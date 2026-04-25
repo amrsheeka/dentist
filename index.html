@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Lab — معمل الأسنان المتخصص</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0A2342;
+      --accent: #00B4D8;
+      --accent2: #48CAE4;
+      --light: #F0F7FF;
+      --white: #FFFFFF;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --section-alt: #F5FAFF;
+      --border: rgba(0,180,216,0.15);
+      --shadow: 0 8px 40px rgba(10,35,66,0.10);
+      --radius: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--light); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+    /* ── NAVBAR ── */
+    .navbar { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 16px 0; background: rgba(255,255,255,0.97); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); transition: all 0.4s; }
+    .navbar.scrolled { padding: 10px 0; box-shadow: 0 4px 30px rgba(10,35,66,0.10); }
+    .nav-inner { max-width: 1200px; margin: auto; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.25rem; color: var(--primary); }
+    .nav-logo-icon { width: 42px; height: 42px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 6px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 0.95rem; font-weight: 600; padding: 8px 16px; border-radius: 8px; transition: all 0.3s; }
+    .nav-links a:hover { background: var(--light); color: var(--accent); }
+    .nav-cta { background: var(--accent) !important; color: white !important; border-radius: 10px !important; }
+    .nav-cta:hover { background: var(--primary) !important; }
+    .hamburger { display: none; background: none; border: 2px solid var(--border); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; align-items: center; justify-content: center; color: var(--primary); }
+    .mobile-menu { display: none; flex-direction: column; gap: 4px; padding: 12px 24px; background: white; border-top: 1px solid var(--border); }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { text-decoration: none; color: var(--text); font-weight: 600; padding: 10px 16px; border-radius: 8px; transition: all 0.3s; }
+    .mobile-menu a:hover { background: var(--light); color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero { min-height: 100vh; background: linear-gradient(135deg, #0A2342 0%, #0d3b6e 60%, #1a5276 100%); position: relative; overflow: hidden; display: flex; align-items: center; padding-top: 80px; }
+    .hero-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(0,180,216,0.12) 1px, transparent 1px); background-size: 36px 36px; }
+    .hero-glow { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,180,216,0.18) 0%, transparent 65%); border-radius: 50%; pointer-events: none; }
+    .hero-inner { max-width: 1200px; margin: auto; padding: 40px 24px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; position: relative; z-index: 1; width: 100%; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,180,216,0.15); border: 1px solid rgba(0,180,216,0.3); color: #48CAE4; border-radius: 50px; padding: 6px 18px; font-size: 0.85rem; font-weight: 700; margin-bottom: 22px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 900; color: white; line-height: 1.25; margin-bottom: 18px; }
+    .hero h1 .hl { color: var(--accent); }
+    .hero p { color: rgba(255,255,255,0.72); font-size: 1.05rem; line-height: 1.85; margin-bottom: 34px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-hero { padding: 13px 30px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 1rem; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; font-family: 'Cairo', sans-serif; }
+    .btn-hero-solid { background: var(--accent); color: white; box-shadow: 0 8px 24px rgba(0,180,216,0.35); }
+    .btn-hero-solid:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,180,216,0.5); color: white; }
+    .btn-hero-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-hero-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.6); color: white; }
+    .hero-stats { display: flex; gap: 28px; margin-top: 38px; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.9rem; font-weight: 900; color: var(--accent); line-height: 1; }
+    .stat-lbl { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 3px; }
+
+    /* Hero Visual Cards */
+    .hero-visual { display: flex; flex-direction: column; gap: 14px; }
+    .hv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .hv-card { background: rgba(255,255,255,0.07); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 20px; transition: all 0.3s; }
+    .hv-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+    .hv-card.wide { grid-column: 1/-1; }
+    .hv-img { width: 100%; height: 180px; border-radius: 10px; margin-bottom: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0d3b6e 0%, #1565c0 40%, #00b4d8 100%); font-size: 5rem; }
+    .hv-card h4 { color: white; font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
+    .hv-card p { color: rgba(255,255,255,0.55); font-size: 0.8rem; }
+    .hv-icon { width: 36px; height: 36px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+
+    /* ── SECTIONS ── */
+    .section { padding: 90px 0; }
+    .section-alt { background: var(--section-alt); }
+    .container { max-width: 1200px; margin: auto; padding: 0 24px; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-tag { display: inline-block; background: rgba(0,180,216,0.1); color: var(--accent); padding: 6px 18px; border-radius: 50px; font-size: 0.82rem; font-weight: 700; margin-bottom: 14px; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 800; color: var(--primary); line-height: 1.3; margin-bottom: 14px; }
+    .section-sub { color: var(--muted); font-size: 1.02rem; line-height: 1.8; max-width: 560px; margin: auto; }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-img-wrap { position: relative; }
+    .about-img-main { width: 100%; height: 420px; border-radius: 24px; overflow: hidden; background: linear-gradient(160deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; }
+    .about-badge { position: absolute; bottom: -20px; right: -20px; background: white; border-radius: 16px; padding: 18px 22px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 14px; }
+    .badge-icon-box { width: 50px; height: 50px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .badge-num { font-size: 1.5rem; font-weight: 900; color: var(--primary); line-height: 1; }
+    .badge-lbl { font-size: 0.78rem; color: var(--muted); }
+    .about-text .section-title { text-align: right; }
+    .about-text .section-tag { display: inline-block; }
+    .about-text > p { color: var(--muted); line-height: 1.85; margin-top: 12px; font-size: 0.97rem; }
+    .features { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .feat { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; background: var(--light); border-radius: 12px; border-right: 3px solid var(--accent); }
+    .feat-icon { width: 40px; height: 40px; background: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,180,216,0.15); }
+    .feat h5 { font-size: 0.92rem; font-weight: 700; color: var(--primary); margin-bottom: 2px; }
+    .feat p { font-size: 0.82rem; color: var(--muted); }
+
+    /* ── SERVICES ── */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .srv-card { background: white; border-radius: var(--radius); padding: 32px 24px; text-align: center; border: 1px solid var(--border); transition: all 0.4s; position: relative; overflow: hidden; }
+    .srv-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transition: transform 0.4s; }
+    .srv-card:hover::after { transform: scaleX(1); }
+    .srv-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+    .srv-icon { width: 70px; height: 70px; border-radius: 18px; background: var(--light); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; transition: all 0.4s; font-size: 2rem; }
+    .srv-card:hover .srv-icon { background: var(--accent); }
+    .srv-card h4 { font-size: 1.05rem; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+    .srv-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+    .srv-tag { display: inline-block; margin-top: 14px; background: var(--light); color: var(--accent); padding: 4px 14px; border-radius: 50px; font-size: 0.76rem; font-weight: 700; }
+
+    /* ── BEFORE AFTER ── */
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .ba-item { background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    .ba-images { display: grid; grid-template-columns: 1fr 1fr; position: relative; height: 200px; }
+    .ba-img { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 3px; background: white; z-index: 1; }
+    .ba-lbl { position: absolute; bottom: 10px; background: rgba(0,0,0,0.6); color: white; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; z-index: 2; }
+    .ba-lbl.before { right: 8px; }
+    .ba-lbl.after { left: 8px; background: var(--accent); }
+    .ba-info { padding: 18px 22px; }
+    .ba-info h5 { font-size: 0.97rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .ba-info p { font-size: 0.83rem; color: var(--muted); }
+    .ba-result { display: flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--accent); font-weight: 700; font-size: 0.83rem; }
+
+    /* ── GALLERY ── */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .gal-item { border-radius: 14px; overflow: hidden; cursor: pointer; position: relative; }
+    .gal-item.wide { grid-column: span 2; }
+    .gal-bg { transition: transform 0.5s; display: flex; align-items: center; justify-content: center; }
+    .gal-item:hover .gal-bg { transform: scale(1.06); }
+    .gal-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,35,66,0.75) 0%, transparent 55%); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 18px; }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+    .gal-overlay span { color: white; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+
+    /* ── TESTIMONIALS ── */
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .test-card { background: white; border-radius: var(--radius); padding: 26px; border: 1px solid var(--border); position: relative; transition: all 0.3s; }
+    .test-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .quote { font-size: 3.5rem; color: var(--accent); opacity: 0.18; position: absolute; top: 14px; left: 18px; font-family: Georgia, serif; line-height: 1; }
+    .stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 12px; letter-spacing: 2px; }
+    .test-card > p { color: var(--text); font-size: 0.9rem; line-height: 1.8; margin-bottom: 18px; position: relative; z-index: 1; }
+    .test-author { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .author-av { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; flex-shrink: 0; }
+    .author-name { font-weight: 700; color: var(--primary); font-size: 0.88rem; }
+    .author-role { color: var(--muted); font-size: 0.78rem; }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 44px; }
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+    .cinfo-card { background: white; border-radius: 14px; padding: 20px 22px; border: 1px solid var(--border); display: flex; gap: 14px; align-items: flex-start; }
+    .cinfo-icon { width: 46px; height: 46px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cinfo-card h5 { font-size: 0.88rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .cinfo-card p, .cinfo-card a { font-size: 0.86rem; color: var(--muted); text-decoration: none; line-height: 1.7; display: block; }
+    .cinfo-card a:hover { color: var(--accent); }
+    .wa-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background: #25D366; color: white; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 1rem; transition: all 0.3s; box-shadow: 0 6px 20px rgba(37,211,102,0.28); }
+    .wa-btn:hover { background: #1fba5a; color: white; transform: translateY(-2px); }
+    .cform { background: white; border-radius: var(--radius); padding: 36px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .cform h4 { color: var(--primary); font-weight: 800; margin-bottom: 22px; font-size: 1.15rem; }
+    .fg { margin-bottom: 18px; }
+    .fg label { font-size: 0.86rem; font-weight: 700; color: var(--primary); margin-bottom: 7px; display: block; }
+    .fc { width: 100%; padding: 11px 15px; border: 1.5px solid #e5e7eb; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 0.9rem; color: var(--text); background: #fafafa; transition: all 0.3s; outline: none; }
+    .fc:focus { border-color: var(--accent); background: white; box-shadow: 0 0 0 3px rgba(0,180,216,0.1); }
+    textarea.fc { resize: vertical; min-height: 110px; }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .sbtn { width: 100%; padding: 13px; background: var(--primary); color: white; border: none; border-radius: 12px; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 700; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .sbtn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,180,216,0.3); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--primary); color: rgba(255,255,255,0.75); padding: 56px 0 22px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 44px; margin-bottom: 44px; }
+    .fb h3 { color: white; font-size: 1.25rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .fb p { font-size: 0.86rem; line-height: 1.85; }
+    .fcol h5 { color: white; font-weight: 700; margin-bottom: 14px; font-size: 0.93rem; }
+    .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .fcol ul a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.86rem; transition: color 0.3s; }
+    .fcol ul a:hover { color: var(--accent); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px; text-align: center; font-size: 0.83rem; color: rgba(255,255,255,0.45); }
+    .socials { display: flex; gap: 10px; margin-top: 14px; }
+    .slink { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.65); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s; font-size: 1.1rem; }
+    .slink:hover { background: var(--accent); color: white; }
+
+    /* ── SCROLL TOP ── */
+    .scroll-top { position: fixed; bottom: 24px; left: 24px; z-index: 999; width: 46px; height: 46px; border-radius: 12px; background: var(--accent); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,180,216,0.3); transition: all 0.3s; opacity: 0; pointer-events: none; font-size: 1.2rem; }
+    .scroll-top.visible { opacity: 1; pointer-events: auto; }
+    .scroll-top:hover { background: var(--primary); transform: translateY(-3px); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:992px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .ba-grid { grid-template-columns: 1fr; }
+      .test-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width:768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gal-item.wide { grid-column: span 1; }
+      .test-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .frow { grid-template-columns: 1fr; }
+    }
+    @media(max-width:480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.5 2 6 5 6 8c0 1.5.5 3 1 4L9 20c.3 1 .7 2 1.5 2h3c.8 0 1.2-1 1.5-2l2-8c.5-1 1-2.5 1-4 0-3-2.5-6-6-6zm0 2c2 0 4 2.5 4 4 0 1-.4 2.2-.8 3L13.5 19h-3L8.8 11C8.4 10.2 8 9 8 8c0-1.5 2-4 4-4z"/></svg>
+      </div>
+      Dental <span>Lab</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">الرئيسية</a></li>
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#services">الخدمات</a></li>
+      <li><a href="#gallery">المعرض</a></li>
+      <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+    </ul>
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="menuIcon"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="closeMenu()">الرئيسية</a>
+    <a href="#about" onclick="closeMenu()">من نحن</a>
+    <a href="#services" onclick="closeMenu()">الخدمات</a>
+    <a href="#gallery" onclick="closeMenu()">المعرض</a>
+    <a href="#contact" onclick="closeMenu()">تواصل معنا</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#48CAE4"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        معتمد ومرخص دولياً
+      </div>
+      <h1>معمل أسنان <span class="hl">متخصص</span><br>بأعلى معايير الجودة</h1>
+      <p>نقدم حلولاً متكاملة باستخدام أحدث التقنيات الرقمية لضمان أدق النتائج وأعلى مستوى من الجودة والمتانة.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-hero btn-hero-solid">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+          احجز استشارة مجانية
+        </a>
+        <a href="#services" class="btn-hero btn-hero-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          اعرف أكثر
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">+500</div><div class="stat-lbl">حالة ناجحة</div></div>
+        <div class="stat"><div class="stat-num">+10</div><div class="stat-lbl">سنوات خبرة</div></div>
+        <div class="stat"><div class="stat-num">+50</div><div class="stat-lbl">عيادة شريكة</div></div>
+        <div class="stat"><div class="stat-num">99%</div><div class="stat-lbl">رضا العملاء</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-grid">
+        <div class="hv-card wide">
+          <div class="hv-img">🦷</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:4px;">
+            <div class="hv-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <div><h4>تصميم رقمي دقيق</h4><p>CAD/CAM Technology</p></div>
+          </div>
+        </div>
+        <div class="hv-card">
+          <div class="hv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+          <h4>جودة مضمونة</h4><p>ضمان شامل على الأعمال</p>
+        </div>
+        <div class="hv-card">
+          <div class="hv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></div>
+          <h4>تسليم سريع</h4><p>في المواعيد المحددة دائماً</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-main">🏥</div>
+        <div class="about-badge">
+          <div class="badge-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#00B4D8"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+          </div>
+          <div><div class="badge-num">+10</div><div class="badge-lbl">سنوات من التميز</div></div>
+        </div>
+      </div>
+      <div class="about-text reveal d2">
+        <div class="section-tag">من نحن</div>
+        <h2 class="section-title">رواد في صناعة<br>التركيبات السنية</h2>
+        <p>معمل أسنان متخصص يجمع بين الخبرة الطويلة والتكنولوجيا الحديثة، نهدف إلى تقديم أعلى مستوى من الجودة لكل مريض وكل عيادة نتعامل معها.</p>
+        <div class="features">
+          <div class="feat">
+            <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#00B4D8"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg></div>
+            <div><h5>تقنية CAD/CAM الرقمية</h5><p>تصميم وتصنيع دقيق بأحدث الأجهزة الرقمية لنتائج مثالية.</p></div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#00B4D8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div><h5>خامات عالمية معتمدة</h5><p>نستخدم فقط أفضل الخامات المعتمدة دولياً لضمان المتانة.</p></div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#00B4D8"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+            <div><h5>فريق متخصص ومحترف</h5><p>تقنيون مدربون على أعلى مستوى مع خبرة واسعة في المجال.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">خدماتنا</div>
+      <h2 class="section-title">ماذا نقدم لك</h2>
+      <p class="section-sub">مجموعة متكاملة من الخدمات بأعلى معايير الجودة لتلبية كل احتياجاتك</p>
+    </div>
+    <div class="services-grid">
+      <div class="srv-card reveal d1">
+        <div class="srv-icon">🦷</div>
+        <h4>تركيبات الزركون</h4>
+        <p>تيجان وجسور الزركون بتقنية CAD/CAM لأفضل ملاءمة وجماليات طبيعية.</p>
+        <span class="srv-tag">⭐ الأكثر طلباً</span>
+      </div>
+      <div class="srv-card reveal d2">
+        <div class="srv-icon">❤️</div>
+        <h4>أطباق الزراعة</h4>
+        <p>حلول متكاملة لزراعة الأسنان من أطباق فورية وإجمالية وفردية.</p>
+        <span class="srv-tag">متخصص</span>
+      </div>
+      <div class="srv-card reveal d3">
+        <div class="srv-icon">😁</div>
+        <h4>تصميم الابتسامة</h4>
+        <p>Hollywood Smile بتصميم رقمي مخصص لكل مريض للحصول على ابتسامة مثالية.</p>
+        <span class="srv-tag">تصميم رقمي</span>
+      </div>
+      <div class="srv-card reveal d1">
+        <div class="srv-icon">💎</div>
+        <h4>الفينير السيراميك</h4>
+        <p>قشرة سيراميك رفيعة بألوان طبيعية لتحسين شكل ولون الأسنان.</p>
+        <span class="srv-tag">جمالي</span>
+      </div>
+      <div class="srv-card reveal d2">
+        <div class="srv-icon">🛡️</div>
+        <h4>الأطباق المتحركة</h4>
+        <p>أطباق كاملة وجزئية عالية الجودة بخامات مريحة وثابتة.</p>
+        <span class="srv-tag">تقليدي ورقمي</span>
+      </div>
+      <div class="srv-card reveal d3">
+        <div class="srv-icon">🖨️</div>
+        <h4>طباعة ثلاثية الأبعاد</h4>
+        <p>طباعة نماذج رقمية دقيقة وأدلة الزراعة لتحقيق أعلى دقة.</p>
+        <span class="srv-tag">تقنية حديثة</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE AFTER -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">نتائجنا</div>
+      <h2 class="section-title">قبل وبعد</h2>
+      <p class="section-sub">شاهد التحول المذهل الذي يحدثه معملنا في حياة مرضانا</p>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-item reveal d1">
+        <div class="ba-images">
+          <div class="ba-img" style="background:linear-gradient(135deg,#b0bec5,#eceff1);">😐</div>
+          <div class="ba-img" style="background:linear-gradient(135deg,#e0f7fa,#b2ebf2);">😁</div>
+          <div class="ba-divider"></div>
+          <span class="ba-lbl before">قبل</span>
+          <span class="ba-lbl after">بعد</span>
+        </div>
+        <div class="ba-info">
+          <h5>تصميم ابتسامة كاملة</h5>
+          <p>تيجان زركون مع فينير سيراميك</p>
+          <div class="ba-result">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#00B4D8"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            نتيجة مذهلة خلال 5 أيام
+          </div>
+        </div>
+      </div>
+      <div class="ba-item reveal d2">
+        <div class="ba-images">
+          <div class="ba-img" style="background:linear-gradient(135deg,#cfd8dc,#f5f5f5);">🫤</div>
+          <div class="ba-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);">😊</div>
+          <div class="ba-divider"></div>
+          <span class="ba-lbl before">قبل</span>
+          <span class="ba-lbl after">بعد</span>
+        </div>
+        <div class="ba-info">
+          <h5>جسر زركون أمامي</h5>
+          <p>تركيب جسر 6 وحدات بالزركون الفاخر</p>
+          <div class="ba-result">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#00B4D8"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            دقة في الملاءمة 100%
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">معرض الأعمال</div>
+      <h2 class="section-title">أحدث أعمالنا</h2>
+      <p class="section-sub">نماذج حقيقية من أعمال معملنا توضح دقة التنفيذ وجودة الخامات</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gal-item wide" style="height:260px;">
+        <div class="gal-bg" style="height:260px;background:linear-gradient(135deg,#1565c0,#00b4d8);font-size:5rem;">🦷</div>
+        <div class="gal-overlay"><span>🔍 تيجان زركون فاخرة</span></div>
+      </div>
+      <div class="gal-item" style="height:260px;">
+        <div class="gal-bg" style="height:260px;background:linear-gradient(135deg,#0d3b6e,#1a5276);font-size:4rem;">🏥</div>
+        <div class="gal-overlay"><span>🔍 معمل رقمي متكامل</span></div>
+      </div>
+      <div class="gal-item" style="height:200px;">
+        <div class="gal-bg" style="height:200px;background:linear-gradient(135deg,#006064,#00acc1);font-size:3.5rem;">😁</div>
+        <div class="gal-overlay"><span>🔍 تصميم ابتسامة</span></div>
+      </div>
+      <div class="gal-item" style="height:200px;">
+        <div class="gal-bg" style="height:200px;background:linear-gradient(135deg,#01579b,#0288d1);font-size:3.5rem;">⚙️</div>
+        <div class="gal-overlay"><span>🔍 معدات CAD/CAM</span></div>
+      </div>
+      <div class="gal-item" style="height:200px;">
+        <div class="gal-bg" style="height:200px;background:linear-gradient(135deg,#004d40,#00897b);font-size:3.5rem;">✨</div>
+        <div class="gal-overlay"><span>🔍 نتائج مثالية</span></div>
+      </div>
+      <div class="gal-item" style="height:200px;">
+        <div class="gal-bg" style="height:200px;background:linear-gradient(135deg,#1a237e,#3949ab);font-size:3.5rem;">🔬</div>
+        <div class="gal-overlay"><span>🔍 طباعة ثلاثية الأبعاد</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">آراء العملاء</div>
+      <h2 class="section-title">ماذا يقولون عنا</h2>
+      <p class="section-sub">آراء الأطباء والعيادات التي تثق بنا</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal d1">
+        <div class="quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p>من أفضل المعامل التي تعاملت معها. الجودة استثنائية والتسليم في الوقت المحدد دائماً. أنصح كل أطباء الأسنان بالتعامل مع هذا المعمل.</p>
+        <div class="test-author">
+          <div class="author-av">أ</div>
+          <div><div class="author-name">د. أحمد السيد</div><div class="author-role">طبيب أسنان — القاهرة</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal d2">
+        <div class="quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p>جودة الزركون رائعة ودقة الملاءمة مذهلة. المعمل يستخدم أحدث الأجهزة الرقمية ويتعامل بمهنية عالية مع كل الحالات.</p>
+        <div class="test-author">
+          <div class="author-av">س</div>
+          <div><div class="author-name">د. سارة محمود</div><div class="author-role">متخصصة تجميل أسنان</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal d3">
+        <div class="quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p>تعاملت مع كثير من المعامل لكن هذا المعمل يختلف تماماً. الاهتمام بالتفاصيل والدقة في التنفيذ لا مثيل لهما.</p>
+        <div class="test-author">
+          <div class="author-av">م</div>
+          <div><div class="author-name">د. محمد العمري</div><div class="author-role">أخصائي تقويم وزراعة</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">تواصل معنا</div>
+      <h2 class="section-title">نحن هنا من أجلك</h2>
+      <p class="section-sub">تواصل معنا الآن للحصول على استشارة مجانية أو لتقديم طلبك</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="cinfo-card">
+          <div class="cinfo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="#00B4D8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div><h5>العنوان</h5><p>شارع التحرير، وسط المدينة<br>القاهرة، مصر</p></div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="#00B4D8"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <div><h5>اتصل بنا</h5><a href="tel:+201000000000">01000000000+</a><a href="tel:+201100000000">01100000000+</a></div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="#00B4D8"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+          <div><h5>ساعات العمل</h5><p>السبت – الخميس<br>9:00 ص — 6:00 م</p></div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="#00B4D8"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          <div><h5>البريد الإلكتروني</h5><a href="mailto:info@dentallab.com">info@dentallab.com</a></div>
+        </div>
+        <a href="https://wa.me/201000000000" class="wa-btn" target="_blank">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          تواصل عبر واتساب الآن
+        </a>
+      </div>
+      <div class="cform reveal d2">
+        <h4>أرسل لنا رسالة</h4>
+        <div class="frow">
+          <div class="fg"><label>الاسم الكامل</label><input type="text" class="fc" placeholder="اسمك الكريم"></div>
+          <div class="fg"><label>رقم الهاتف</label><input type="tel" class="fc" placeholder="01xxxxxxxxx"></div>
+        </div>
+        <div class="fg"><label>البريد الإلكتروني</label><input type="email" class="fc" placeholder="example@email.com"></div>
+        <div class="fg">
+          <label>الخدمة المطلوبة</label>
+          <select class="fc">
+            <option value="">اختر الخدمة...</option>
+            <option>تركيبات الزركون</option>
+            <option>أطباق الزراعة</option>
+            <option>تصميم الابتسامة</option>
+            <option>الفينير السيراميك</option>
+            <option>أطباق متحركة</option>
+            <option>طباعة ثلاثية الأبعاد</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="fg"><label>تفاصيل الطلب</label><textarea class="fc" placeholder="اكتب تفاصيل طلبك هنا..."></textarea></div>
+        <button class="sbtn" onclick="submitForm(this)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          إرسال الطلب
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="fb">
+        <h3>🦷 Dental Lab</h3>
+        <p>معمل أسنان متخصص يقدم أعلى مستوى من الجودة والدقة باستخدام أحدث التقنيات الرقمية.</p>
+        <div class="socials">
+          <a href="#" class="slink">f</a>
+          <a href="#" class="slink">in</a>
+          <a href="#" class="slink">wa</a>
+          <a href="#" class="slink">yt</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h5>روابط سريعة</h5>
+        <ul>
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#about">من نحن</a></li>
+          <li><a href="#services">الخدمات</a></li>
+          <li><a href="#gallery">المعرض</a></li>
+          <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h5>خدماتنا</h5>
+        <ul>
+          <li><a href="#services">تركيبات الزركون</a></li>
+          <li><a href="#services">أطباق الزراعة</a></li>
+          <li><a href="#services">تصميم الابتسامة</a></li>
+          <li><a href="#services">الفينير السيراميك</a></li>
+          <li><a href="#services">طباعة 3D</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Dental Lab — جميع الحقوق محفوظة | معمل الأسنان المتخصص</p>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+    scrollBtn.classList.toggle('visible', window.scrollY > 300);
+  });
+
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    document.getElementById('mobileMenu').classList.toggle('open', menuOpen);
+  }
+  function closeMenu() {
+    menuOpen = false;
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function submitForm(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ تم الإرسال بنجاح!';
+    btn.style.background = '#10b981';
+    setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 3000);
+  }
+</script>
+</body>
+</html>
